@@ -16,6 +16,7 @@ export type Project = {
   demoUrl?: string;
   image?: string;
   imageAlt?: string;
+  cover?: string;
 };
 
 export type TimelineItem = {

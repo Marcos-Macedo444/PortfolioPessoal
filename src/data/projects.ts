@@ -49,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     id: "finance-system",
+    cover: "/images/ai/finance-system.webp",
     title: "Sistema de Gestão Financeira Empresarial",
     category: ["Automação", "Finanças", "Sistema empresarial"],
     summary:
@@ -77,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     id: "image-processing",
+    cover: "/images/ai/image-processing.webp",
     title: "Processamento Digital de Imagens",
     category: ["Algoritmos", "Imagem", "Computação", "Python"],
     summary:
@@ -105,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     id: "horas-academy",
+    cover: "/images/ai/horas-academy.webp",
     title: "Horas Academy",
     category: ["Educação", "Gestão acadêmica", "Mobile"],
     summary:
@@ -131,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     id: "crazy-cine",
+    cover: "/images/ai/crazy-cine.webp",
     title: "Crazy Cine",
     category: ["Web", "Backend"],
     summary:

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useMotionPreference } from "@/components/ui/Preferences";
 
-// Decorative NOC-style telemetry. The clock is real (Vitória, UTC-3); the signal
-// trace is an ambient visual, not a measurement, so it is hidden from assistive tech.
+// Decorative "now" panel. The clock is real (Vitória, UTC-3); the trace is an
+// ambient visual, not a measurement, so it is hidden from assistive tech.
 const POINTS = 40;
 
 function vixTime() {
@@ -69,7 +69,7 @@ export function Telemetry() {
     <div className="telemetry" aria-hidden="true">
       <div className="telemetry-head">
         <span>
-          <i className="status-dot" /> NOC · online
+          <i className="status-dot" /> online agora
         </span>
         <span>VIX {clock}</span>
       </div>
@@ -89,8 +89,8 @@ export function Telemetry() {
       </svg>
       <div className="telemetry-grid">
         <div>
-          <small>sinal</small>
-          <b>{(-38 - last * 12).toFixed(1)} dBm</b>
+          <small>local</small>
+          <b>Vitória, ES</b>
         </div>
         <div>
           <small>sessão</small>
@@ -99,8 +99,8 @@ export function Telemetry() {
           </b>
         </div>
         <div>
-          <small>rota</small>
-          <b>20°19′S 40°20′W</b>
+          <small>fuso</small>
+          <b>UTC−3</b>
         </div>
       </div>
       <div className="telemetry-bars">

@@ -24,11 +24,11 @@ function Signature() {
 }
 
 const HUD = [
-  { act: "signal", label: "01 · sinal", text: "buscando portadora" },
-  { act: "signature", label: "02 · handshake", text: "MM conectado" },
-  { act: "network", label: "03 · topologia", text: "44 nós · 0% de perda" },
-  { act: "globe", label: "04 · rota", text: "Vitória/ES →" },
-  { act: "trajectory", label: "05 · destino", text: "trajetória" },
+  { act: "signal", label: "01 · ideias", text: "tudo começa disperso" },
+  { act: "signature", label: "02 · identidade", text: "MM toma forma" },
+  { act: "network", label: "03 · conexões", text: "44 pontos ligados" },
+  { act: "globe", label: "04 · alcance", text: "Vitória/ES →" },
+  { act: "trajectory", label: "05 · caminho", text: "trajetória" },
 ];
 
 export function ConnectionsScene() {
@@ -101,8 +101,8 @@ export function ConnectionsScene() {
             ))}
           </div>
           <p className="hud-meter">
-            <span className="status-dot" /> latência{" "}
-            <b data-hud-latency>12.0 ms</b>
+            <span className="status-dot" /> percurso{" "}
+            <b data-hud-latency>0%</b>
           </p>
           <p className="hud-hint">mova o cursor · clique para enviar um ping</p>
         </div>

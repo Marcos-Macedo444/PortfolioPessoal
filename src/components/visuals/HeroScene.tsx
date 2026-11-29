@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useMotionPreference, usePreferencesReady } from "@/components/ui/Preferences";
 import type { TerrainHandle } from "./terrain/renderer";
+import { AmbientVideo } from "@/components/ui/AmbientVideo";
 
 type Status = "preparing" | "ready" | "fallback";
 
@@ -96,8 +98,31 @@ export function HeroScene({
       aria-hidden="true"
     >
       <TerrainFallback />
+      <div className="hero-xray">
+        <Image
+          src="/images/ai/liquid-light.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="hero-xray-media"
+        />
+        <AmbientVideo
+          className="hero-xray-video"
+          poster="/videos/hero-wide-poster.webp"
+          compactPoster="/videos/hero-tall-poster.webp"
+          sources={[
+            { src: "/videos/hero-wide.mp4", type: "video/mp4" },
+          ]}
+          compactSources={[
+            { src: "/videos/hero-tall.mp4", type: "video/mp4" },
+          ]}
+        />
+      </div>
       <canvas className="terrain-canvas" ref={canvas} />
       <div className="hero-scene-vignette" />
+      <span className="xray-ring">
+        <span className="xray-ring-label">segure para expandir</span>
+      </span>
     </div>
   );
 }

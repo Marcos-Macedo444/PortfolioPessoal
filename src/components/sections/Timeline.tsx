@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import { profile } from "@/data/profile";
@@ -62,7 +63,15 @@ export function Timeline() {
               <p>{internship.description}</p>
             </div>
           </article>
-          <article className="experience" data-log="003">
+          <article className="experience origin-experience" data-log="003">
+            <div className="origin-art" aria-hidden="true">
+              <Image
+                src="/images/ai/fiber-key.webp"
+                alt=""
+                fill
+                sizes="(max-width:700px) 100vw, 60vw"
+              />
+            </div>
             <span className="experience-node" aria-hidden="true" />
             <div className="experience-date">
               <p>Origem & fundamentos</p>

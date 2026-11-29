@@ -15,6 +15,8 @@ import { OpeningSequence } from "@/components/ui/OpeningSequence";
 import { SiteMotion } from "@/components/ui/SiteMotion";
 import { Ambient } from "@/components/ui/Ambient";
 import { CursorFx } from "@/components/ui/CursorFx";
+import { Xray } from "@/components/ui/Xray";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 
 export default function Home() {
   return (
@@ -37,6 +39,8 @@ export default function Home() {
       <CommandPalette />
       <SiteMotion />
       <CursorFx />
+      <Xray />
+      <SmoothScroll />
     </Preferences>
   );
 }

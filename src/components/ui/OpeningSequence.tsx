@@ -5,10 +5,10 @@ import { Monogram } from "./Monogram";
 import { useMotionPreference, usePreferencesReady } from "./Preferences";
 
 const boot = [
-  ["ok", "kernel mm-os 26.09 · vitória/es"],
-  ["ok", "interfaces de rede ativas"],
-  ["ok", "monitoramento noc sincronizado"],
-  ["ok", "rotas estabelecidas · 0% perda"],
+  ["ok", "carregando trajetória"],
+  ["ok", "conectando ideias e pessoas"],
+  ["ok", "compilando projetos"],
+  ["ok", "ajustando os detalhes"],
   ["go", "abrindo portfólio"],
 ];
 
