@@ -88,7 +88,6 @@ export function Contact() {
           className="contact-video"
           poster="/videos/fibers-poster.webp"
           sources={[
-            { src: "/videos/fibers.webm", type: "video/webm" },
             { src: "/videos/fibers.mp4", type: "video/mp4" },
           ]}
         />

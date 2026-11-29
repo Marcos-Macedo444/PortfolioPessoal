@@ -19,6 +19,7 @@ type Lens = {
   inside: boolean;
   visible: boolean;
   seed: number;
+  expanded: boolean;
 };
 
 export function Xray() {
@@ -41,6 +42,7 @@ export function Xray() {
         inside: false,
         visible: false,
         seed: i * 1.7,
+        expanded: false,
       };
     });
     const write = (lens: Lens) => {
@@ -78,7 +80,9 @@ export function Xray() {
         if (!lens.visible) continue;
         active = true;
         const b = lens.el.getBoundingClientRect();
-        if (!fine || (!lens.inside && lens.el.dataset.xray === "hero")) {
+        if (lens.expanded) {
+          lens.tr = Math.hypot(b.width, b.height);
+        } else if (!fine || (!lens.inside && lens.el.dataset.xray === "hero")) {
           // Drift: a slow Lissajous path so the reveal keeps moving by itself.
           const t = time * 0.35 + lens.seed;
           lens.tx = b.width * (0.5 + Math.sin(t) * 0.3);
@@ -90,7 +94,7 @@ export function Xray() {
         const k = Math.min(1, dt * 7);
         lens.x += (lens.tx - lens.x) * k;
         lens.y += (lens.ty - lens.y) * k;
-        lens.r += (lens.tr - lens.r) * Math.min(1, dt * 5);
+        lens.r += (lens.tr - lens.r) * Math.min(1, dt * (lens.expanded ? 3 : 5));
         write(lens);
       }
       if (active) frame = requestAnimationFrame(tick);
@@ -134,6 +138,26 @@ export function Xray() {
       request();
     };
     if (fine) window.addEventListener("pointermove", move, { passive: true });
+    // Press and hold on the hero: the lens opens up to the whole screen.
+    const hero = lenses.find((lens) => lens.el.dataset.xray === "hero");
+    const press = (event: PointerEvent) => {
+      if (!hero || (event.target as Element).closest("a, button, input, select, textarea")) return;
+      const b = hero.el.getBoundingClientRect();
+      hero.tx = event.clientX - b.left;
+      hero.ty = event.clientY - b.top;
+      hero.expanded = true;
+      hero.el.dataset.xrayOpen = "true";
+      request();
+    };
+    const release = () => {
+      if (!hero || !hero.expanded) return;
+      hero.expanded = false;
+      delete hero.el.dataset.xrayOpen;
+      request();
+    };
+    hero?.el.addEventListener("pointerdown", press);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     const onVisibility = () => {
       if (document.hidden) {
         cancelAnimationFrame(frame);
@@ -147,6 +171,9 @@ export function Xray() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("pointermove", move);
+      hero?.el.removeEventListener("pointerdown", press);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
       document.removeEventListener("visibilitychange", onVisibility);
       lenses.forEach((lens) => delete lens.el.dataset.xrayState);
     };

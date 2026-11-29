@@ -3732,11 +3732,20 @@ html.reveal-ready :is(.section-heading, .achievement-heading):not(.is-revealed) 
   opacity: 1;
   transform: none;
   filter: none;
+}
+/* Clip the children, not the observed element: a clipped target never intersects. */
+html.reveal-ready :is(.section-heading, .achievement-heading):not(.is-revealed) > * {
   clip-path: inset(0 100% 0 0);
 }
-html.reveal-ready :is(.section-heading, .achievement-heading) {
-  clip-path: inset(0 0 0 0);
+html.reveal-ready :is(.section-heading, .achievement-heading) > * {
+  clip-path: inset(0 -2% 0 0);
   transition: clip-path 1.2s var(--ease-out) var(--reveal-delay, 0ms);
+}
+html.reveal-ready :is(.section-heading, .achievement-heading) > *:nth-child(2) {
+  transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+}
+html.reveal-ready :is(.section-heading, .achievement-heading) > *:nth-child(3) {
+  transition-delay: calc(var(--reveal-delay, 0ms) + 240ms);
 }
 
 @media (max-width: 700px) {
@@ -3793,4 +3802,33 @@ html[data-motion="off"] .footer-wordmark {
     height: 55%;
     opacity: 0.3;
   }
+}
+
+/* ---- Hero lens: the Higgsfield film plays inside the x-ray ---- */
+.hero-xray-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+  mix-blend-mode: screen;
+}
+.hero-xray-video[data-armed] {
+  opacity: 1;
+}
+.hero[data-xray-open] .hero-grid {
+  opacity: 0.25;
+  filter: blur(2px);
+  transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.hero-grid {
+  transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.hero[data-xray-open] .xray-ring {
+  opacity: 0;
+}
+.hero-hold-hint {
+  display: none;
 }

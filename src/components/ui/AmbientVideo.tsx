@@ -5,18 +5,34 @@ import { useMotionPreference } from "@/components/ui/Preferences";
 
 // Silent background loop: nothing is downloaded until the element nears the
 // viewport, playback pauses off-screen, and with motion off only the poster shows.
+type Source = { src: string; type: string };
+
 export function AmbientVideo({
   sources,
+  compactSources,
   poster,
+  compactPoster,
   className = "",
 }: {
-  sources: { src: string; type: string }[];
+  sources: Source[];
+  compactSources?: Source[];
   poster: string;
+  compactPoster?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const motion = useMotionPreference();
   const [armed, setArmed] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const query = matchMedia("(max-width: 700px)");
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const active = compact && compactSources ? compactSources : sources;
 
   useEffect(() => {
     const video = ref.current;
@@ -40,22 +56,23 @@ export function AmbientVideo({
       observer.disconnect();
       video.pause();
     };
-  }, [motion]);
+  }, [motion, compact]);
 
   return (
     <video
       ref={ref}
       className={className}
-      poster={poster}
+      poster={compact && compactPoster ? compactPoster : poster}
       muted
       loop
       playsInline
       preload="none"
       aria-hidden="true"
       tabIndex={-1}
+      key={compact ? "compact" : "wide"}
       data-armed={armed || undefined}
     >
-      {armed && sources.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
+      {armed && active.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
     </video>
   );
 }
