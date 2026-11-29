@@ -6,6 +6,10 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container-shell">
+        <p className="footer-wordmark" aria-hidden="true">
+          {profile.name}
+          <span className="accent">.</span>
+        </p>
         <div className="footer-top">
           <a
             className="brand"

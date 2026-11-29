@@ -18,7 +18,10 @@ export function Timeline() {
           </h2>
         </div>
         <div className="experience-list">
-          <article className="experience current-experience">
+          <span className="rail-track" aria-hidden="true">
+            <span className="rail-fill" />
+          </span>
+          <article className="experience current-experience" data-log="001">
             <span className="experience-node" aria-hidden="true">
               <BriefcaseBusiness size={18} />
             </span>
@@ -49,7 +52,7 @@ export function Timeline() {
               <span className="location-note">{profile.location}</span>
             </div>
           </article>
-          <article className="experience">
+          <article className="experience" data-log="002">
             <span className="experience-node" aria-hidden="true" />
             <div className="experience-date">
               <p>{internship.period}</p>
@@ -59,7 +62,7 @@ export function Timeline() {
               <p>{internship.description}</p>
             </div>
           </article>
-          <article className="experience">
+          <article className="experience" data-log="003">
             <span className="experience-node" aria-hidden="true" />
             <div className="experience-date">
               <p>Origem & fundamentos</p>

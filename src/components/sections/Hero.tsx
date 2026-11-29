@@ -6,7 +6,25 @@ import { useScroll } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Gauge } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useMotionPreference } from "@/components/ui/Preferences";
-import { HyperspeedScene } from "@/components/visuals/HyperspeedScene";
+import { HeroScene } from "@/components/visuals/HeroScene";
+import { Telemetry } from "@/components/ui/Telemetry";
+
+function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <>
+      {Array.from(text).map((char, i) => (
+        <span
+          className="char"
+          key={i}
+          aria-hidden="true"
+          style={{ "--i": i + offset } as React.CSSProperties}
+        >
+          {char}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function Hero() {
   const [boosting, setBoosting] = useState(false);
@@ -40,6 +58,7 @@ export function Hero() {
     () =>
       scrollYProgress.on("change", (value) => {
         activity.current = Math.max(0.12, 1 - value * 0.95);
+        ref.current?.style.setProperty("--hero-exit", value.toFixed(3));
       }),
     [scrollYProgress],
   );
@@ -62,64 +81,81 @@ export function Hero() {
   }, [motion, sceneStatus, stopBoost]);
 
   return (
-    <section id="inicio" className="hero" ref={ref}>
-      <HyperspeedScene
-        boosting={boosting}
-        activity={activity}
-        onStatus={onStatus}
-      />
+    <section
+      id="inicio"
+      className="hero"
+      ref={ref}
+      data-boosting={boosting || undefined}
+    >
+      <HeroScene boosting={boosting} activity={activity} onStatus={onStatus} />
       <div className="container-shell hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">
+          <p className="eyebrow hero-eyebrow">
             <span className="status-dot" /> Redes, infraestrutura & pessoas
           </p>
-          <h1 tabIndex={-1}>
-            Marcos
-            <br />
-            <span>
-              Macêdo<span className="name-period">.</span>
+          <h1 tabIndex={-1} aria-label="Marcos Macêdo.">
+            <span className="hero-line">
+              <Letters text="Marcos" />
+            </span>
+            <span className="hero-line hero-line-accent">
+              <Letters text="Macêdo" offset={6} />
+              <span className="name-period" aria-hidden="true">
+                .
+              </span>
             </span>
           </h1>
-          <p className="hero-role">{profile.title}</p>
+          <p className="hero-role">
+            <span className="role-bracket" aria-hidden="true">
+              [
+            </span>
+            {profile.title}
+            <span className="role-bracket" aria-hidden="true">
+              ]
+            </span>
+          </p>
           <p className="hero-description">{profile.headline}</p>
           <div className="hero-actions">
-            <a className="button" href="#projetos">
-              Explorar projetos <ArrowUpRight size={18} />
+            <a className="button button-glow" href="#projetos" data-magnetic>
+              <span>Explorar projetos</span> <ArrowUpRight size={18} />
             </a>
-            <a className="text-link" href="#jornada">
+            <a className="text-link" href="#jornada" data-magnetic>
               Minha trajetória <ArrowDown size={17} />
             </a>
           </div>
         </div>
-        <button
-          className="boost-control"
-          type="button"
-          title="Acelerar enquanto pressiona"
-          aria-pressed={boosting}
-          disabled={!motion || sceneStatus !== "ready"}
-          onPointerDown={startBoost}
-          onPointerUp={stopBoost}
-          onPointerCancel={stopBoost}
-          onPointerLeave={stopBoost}
-          onBlur={stopBoost}
-          onKeyDown={(event) => {
-            if (event.key === " " || event.key === "Enter") {
-              event.preventDefault();
-              if (!event.repeat) startBoost();
-            }
-          }}
-          onKeyUp={(event) => {
-            if (event.key === " " || event.key === "Enter") {
-              event.preventDefault();
-              stopBoost();
-            }
-          }}
-          onClick={(event) => {
-            if (event.detail === 0) startBoost();
-          }}
-        >
-          <Gauge size={18} aria-hidden="true" /> Acelerar
-        </button>
+        <div className="hero-side">
+          <Telemetry />
+          <button
+            className="boost-control"
+            type="button"
+            title="Acelerar enquanto pressiona"
+            aria-pressed={boosting}
+            disabled={!motion || sceneStatus !== "ready"}
+            onPointerDown={startBoost}
+            onPointerUp={stopBoost}
+            onPointerCancel={stopBoost}
+            onPointerLeave={stopBoost}
+            onBlur={stopBoost}
+            onKeyDown={(event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                if (!event.repeat) startBoost();
+              }
+            }}
+            onKeyUp={(event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                stopBoost();
+              }
+            }}
+            onClick={(event) => {
+              if (event.detail === 0) startBoost();
+            }}
+          >
+            <span className="boost-ring" aria-hidden="true" />
+            <Gauge size={18} aria-hidden="true" /> Acelerar
+          </button>
+        </div>
       </div>
       <div className="container-shell hero-foot">
         <div className="current-position">
@@ -138,18 +174,21 @@ export function Hero() {
             </p>
           </div>
         </div>
-        <p className="hero-location">
-          Vitória / Espírito Santo
-          <br />
-          <span>Brasil</span>
-        </p>
         <a
           href="#jornada"
           className="scroll-cue"
           aria-label="Explorar minha trajetória"
         >
-          <ArrowDown size={20} />
+          <span className="scroll-cue-track" aria-hidden="true">
+            <span />
+          </span>
+          <ArrowDown size={18} />
         </a>
+        <p className="hero-location">
+          Vitória / Espírito Santo
+          <br />
+          <span>Brasil</span>
+        </p>
       </div>
     </section>
   );

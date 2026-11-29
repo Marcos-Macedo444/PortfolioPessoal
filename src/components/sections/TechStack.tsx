@@ -23,9 +23,28 @@ export function TechStack() {
             Aprendizado contínuo, aplicado a problemas concretos.
           </p>
         </div>
+      </div>
+      <div className="skills-marquee" aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <div className="marquee-track" key={copy}>
+            {groups.flatMap((group) => group.skills).map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="container-shell">
         <div className="skills-grid">
           {groups.map(({ icon: Icon, ...group }, index) => (
             <article className="skill-row" key={group.title}>
+              <span className="rack-leds" aria-hidden="true">
+                {[0, 1, 2, 3].map((led) => (
+                  <i
+                    key={led}
+                    style={{ "--led": (index * 4 + led) % 7 } as React.CSSProperties}
+                  />
+                ))}
+              </span>
               <span className="skill-number">0{index + 1}</span>
               <Icon className="skill-icon" size={23} />
               <div>
