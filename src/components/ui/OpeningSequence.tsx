@@ -6,7 +6,7 @@ import { useMotionPreference, usePreferencesReady } from "./Preferences";
 
 // "Ignição": a line of light cuts the dark, opens into a cinematic aperture of
 // liquid light, the official MM assembles over it, the name writes itself, and the
-// screen parts like two doors into the site. Same 3.6s/4s contract as before.
+// screen parts like two doors into the site. Reveal at 5.6s, done at 6s.
 const NAME = "Marcos Macêdo";
 
 export function OpeningSequence() {
@@ -40,13 +40,13 @@ export function OpeningSequence() {
           if (root.dataset.intro === "pending")
             root.dataset.intro = "revealing";
         },
-        Math.max(0, 3600 - elapsed),
+        Math.max(0, 5600 - elapsed),
       );
       finish = window.setTimeout(
         () => {
           root.dataset.intro = "done";
         },
-        Math.max(0, 3600 - elapsed) + 400,
+        Math.max(0, 5600 - elapsed) + 400,
       );
     };
     const observer = new MutationObserver(update);

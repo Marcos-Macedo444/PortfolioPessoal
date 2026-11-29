@@ -6,7 +6,7 @@ import { useMotionPreference } from "@/components/ui/Preferences";
 // Site-wide micro-interactions. Everything is progressive: without JavaScript,
 // with the global pause or with reduced motion, content is simply shown.
 const REVEAL =
-  ".section-heading, .project-entry, .experience, .about-copy, .portrait-composition, .achievement-heading, .achievement-photo, .achievement-thumbs, .achievement-copy, .skill-row, .contact-copy, .contact-form, .project-filters";
+  ".section-heading, .experience, .about-copy, .portrait-composition, .achievement-heading, .achievement-photo, .achievement-thumbs, .achievement-copy, .skill-row, .contact-copy, .contact-form, .project-filters";
 const GLYPHS = "01<>/#{}[]=+*-_";
 
 function decode(element: HTMLElement) {
@@ -120,12 +120,19 @@ export function SiteMotion() {
     eyebrows.forEach((el) => observer.observe(el));
 
     // Cursor spotlight and a light 3D tilt on project entries (fine pointers only).
+    // Delegated, so cards re-mounted by the filters keep the effect.
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const cards = fine
-      ? Array.from(document.querySelectorAll<HTMLElement>(".project-entry"))
-      : [];
+    let lit: HTMLElement | null = null;
+    const reset = (card: HTMLElement) => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      delete card.dataset.lit;
+    };
     const move = (event: PointerEvent) => {
-      const card = event.currentTarget as HTMLElement;
+      const card = (event.target as Element | null)?.closest?.<HTMLElement>(".project-entry") ?? null;
+      if (lit && lit !== card) reset(lit);
+      lit = card;
+      if (!card) return;
       const bounds = card.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width;
       const y = (event.clientY - bounds.top) / bounds.height;
@@ -135,16 +142,7 @@ export function SiteMotion() {
       card.style.setProperty("--tilt-y", `${((x - 0.5) * 4).toFixed(2)}deg`);
       card.dataset.lit = "true";
     };
-    const leave = (event: PointerEvent) => {
-      const card = event.currentTarget as HTMLElement;
-      card.style.setProperty("--tilt-x", "0deg");
-      card.style.setProperty("--tilt-y", "0deg");
-      delete card.dataset.lit;
-    };
-    cards.forEach((card) => {
-      card.addEventListener("pointermove", move);
-      card.addEventListener("pointerleave", leave);
-    });
+    if (fine) document.addEventListener("pointermove", move, { passive: true });
 
     return () => {
       cancelAnimationFrame(scrollFrame);
@@ -152,11 +150,8 @@ export function SiteMotion() {
       window.removeEventListener("resize", onScroll);
       observer.disconnect();
       stops.forEach((stop) => stop());
-      cards.forEach((card) => {
-        card.removeEventListener("pointermove", move);
-        card.removeEventListener("pointerleave", leave);
-        delete card.dataset.lit;
-      });
+      document.removeEventListener("pointermove", move);
+      if (lit) reset(lit);
       html.classList.remove("reveal-ready");
       targets.forEach((el) => el.classList.remove("is-revealed"));
     };
