@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useMotionPreference } from "@/components/ui/Preferences";
 
 // The "raio-X" lens: every [data-xray] element gets --lx/--ly (lens centre, px)
@@ -24,6 +24,31 @@ type Lens = {
 
 export function Xray() {
   const motion = useMotionPreference();
+  const [version, setVersion] = useState(0);
+
+  // Re-scan when lens elements are added or removed (e.g. project filters).
+  useEffect(() => {
+    const scan = () => Array.from(document.querySelectorAll<HTMLElement>("[data-xray]"));
+    let known = new Set(scan());
+    let timer = 0;
+    const observer = new MutationObserver((records) => {
+      if (!records.some((r) => r.addedNodes.length || r.removedNodes.length)) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const now = scan();
+        if (now.length !== known.size || now.some((el) => !known.has(el))) {
+          known = new Set(now);
+          setVersion((v) => v + 1);
+        }
+      }, 80);
+    });
+    const list = document.querySelector(".project-list") ?? document.body;
+    observer.observe(list, { childList: true, subtree: true });
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-xray]"));
@@ -177,7 +202,7 @@ export function Xray() {
       document.removeEventListener("visibilitychange", onVisibility);
       lenses.forEach((lens) => delete lens.el.dataset.xrayState);
     };
-  }, [motion]);
+  }, [motion, version]);
 
   return null;
 }

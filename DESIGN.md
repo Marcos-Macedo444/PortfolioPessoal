@@ -6,7 +6,7 @@ Marcos Macêdo: redes, infraestrutura, NOC, segurança defensiva e automação.
 
 MM // OS: o portfólio como um centro de operações. Vidro escuro, grade de fundo, grão de filme e varredura sutil (camada fixa `Ambient`, só CSS), tipografia display grande com gradiente, rótulos e dados em monoespaçada. Textos do conteúdo são preservados integralmente; só estrutura, layout e movimento mudaram.
 
-- Abertura: sequência de boot (linhas de terminal + barra de progresso) enquanto o MM oficial se monta; mesma regra de 3,6s/4s, uma vez por sessão, dispensada por âncora, histórico, pausa e movimento reduzido.
+- Abertura: sequência de boot (linhas de terminal + barra de progresso) enquanto o MM oficial se monta; revelação aos 5,6s e conclusão aos 6s, uma vez por sessão, dispensada por âncora, histórico, pausa e movimento reduzido.
 - Hero: terreno de sinal em WebGL (Three.js, um draw call de pontos com ruído simplex), relevo que flui em direção à câmera, picos e pacotes em verde, ondulação sob o cursor. "Acelerar" aumenta velocidade e FOV. Nome com entrada letra a letra e glitch RGB no hover. Painel de telemetria com relógio real de Vitória (UTC-3) e traço de sinal ilustrativo, oculto para leitores de tela.
 - Conexões em movimento: constelação de partículas em cinco atos (descrita abaixo), terminando no trilho da Trajetória.
 - Trajetória: cards de vidro com identificador de log; o trilho se acende com a rolagem e cada nó brilha ao ser alcançado.
