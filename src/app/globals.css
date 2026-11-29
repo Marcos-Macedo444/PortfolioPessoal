@@ -3799,3 +3799,40 @@ html[data-motion="off"] .footer-wordmark {
 html[data-motion="off"] .xray-aurora span {
   animation: none !important;
 }
+
+/* ---- Contact: a living field of light behind the conversation ---- */
+.contact-section {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.contact-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+}
+.contact-video {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 78%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0.38;
+
+}
+:root[data-theme="light"] .contact-video {
+  opacity: 0.16;
+  filter: invert(1) hue-rotate(180deg);
+}
+@media (max-width: 700px) {
+  .contact-video {
+    height: 55%;
+    opacity: 0.3;
+  }
+}

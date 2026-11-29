@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, LoaderCircle, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import { copyText } from "@/lib/utils";
+import { AmbientVideo } from "@/components/ui/AmbientVideo";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 const fallbackError =
@@ -82,6 +83,16 @@ export function Contact() {
 
   return (
     <section id="contato" className="section contact-section">
+      <div className="contact-media" aria-hidden="true">
+        <AmbientVideo
+          className="contact-video"
+          poster="/videos/fibers-poster.webp"
+          sources={[
+            { src: "/videos/fibers.webm", type: "video/webm" },
+            { src: "/videos/fibers.mp4", type: "video/mp4" },
+          ]}
+        />
+      </div>
       <div className="container-shell">
         <div className="contact-grid">
           <div className="contact-copy">
