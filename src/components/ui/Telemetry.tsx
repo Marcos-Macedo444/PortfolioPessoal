@@ -36,7 +36,7 @@ export function Telemetry() {
   }, []);
 
   useEffect(() => {
-    if (!motion) return;
+    if (!motion || matchMedia("(max-width: 700px)").matches) return;
     let phase = 0;
     const tick = window.setInterval(() => {
       phase += 0.45;

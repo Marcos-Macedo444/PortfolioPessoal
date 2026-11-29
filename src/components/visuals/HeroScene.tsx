@@ -52,7 +52,7 @@ export function HeroScene({
 
   useEffect(() => {
     if (!ready) return;
-    if (!motion) {
+    if (!motion || matchMedia("(max-width: 700px)").matches) {
       setStatus("fallback");
       return;
     }
@@ -109,17 +109,15 @@ export function HeroScene({
         <AmbientVideo
           className="hero-xray-video"
           poster="/videos/hero-wide-poster.webp"
-          compactPoster="/videos/hero-tall-poster.webp"
           sources={[
             { src: "/videos/hero-wide.mp4", type: "video/mp4" },
           ]}
-          compactSources={[
-            { src: "/videos/hero-tall.mp4", type: "video/mp4" },
-          ]}
+          compactSources={[]}
         />
       </div>
       <canvas className="terrain-canvas" ref={canvas} />
       <div className="hero-scene-vignette" />
+      <div className="hero-mobile-light" />
       <span className="xray-ring">
         <span className="xray-ring-label">segure para expandir</span>
       </span>

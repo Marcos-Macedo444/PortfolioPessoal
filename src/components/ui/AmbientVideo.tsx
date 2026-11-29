@@ -33,10 +33,11 @@ export function AmbientVideo({
     return () => query.removeEventListener("change", update);
   }, []);
   const active = compact && compactSources ? compactSources : sources;
+  const disabled = compact && compactSources !== undefined && compactSources.length === 0;
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || !motion) return;
+    if (!video || !motion || disabled) return;
     const save = (navigator as Navigator & { connection?: { saveData?: boolean } })
       .connection?.saveData;
     if (save) return;
@@ -56,8 +57,9 @@ export function AmbientVideo({
       observer.disconnect();
       video.pause();
     };
-  }, [motion, compact]);
+  }, [motion, compact, disabled]);
 
+  if (disabled) return null;
   return (
     <video
       ref={ref}
