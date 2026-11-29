@@ -55,7 +55,7 @@ export function Xray() {
       return Math.min(lens.el.dataset.xray === "hero" ? 230 : 150, Math.max(b.width, b.height) * 0.32);
     };
 
-    if (!motion) {
+    if (!motion || !fine) {
       lenses.forEach((lens) => {
         const b = lens.el.getBoundingClientRect();
         lens.x = b.width * 0.72;

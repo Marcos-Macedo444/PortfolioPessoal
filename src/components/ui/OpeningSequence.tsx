@@ -4,24 +4,10 @@ import { useEffect } from "react";
 import { Monogram } from "./Monogram";
 import { useMotionPreference, usePreferencesReady } from "./Preferences";
 
-const boot = [
-  ["ok", "carregando trajetória"],
-  ["ok", "conectando ideias e pessoas"],
-  ["ok", "compilando projetos"],
-  ["ok", "ajustando os detalhes"],
-  ["go", "abrindo portfólio"],
-];
-
-const routes = [
-  "M-600 46H-100L-88 34H-46L-22 10H6",
-  "M28 -400V-50L12 -34V-2L28 14V34",
-  "M500 -250H142L114 -222V-30L96 -12H72L50 10",
-  "M-400 300V120H-26L-10 104H30L50 84V46",
-  "M62 400V120L78 104V76L62 60V46",
-  "M-200 -300V-100L-180 -80H40L62 -58V10",
-  "M700 10H164L148 26H122L106 10",
-  "M700 400H186L160 374V100L130 70H106V46",
-];
+// "Ignição": a line of light cuts the dark, opens into a cinematic aperture of
+// liquid light, the official MM assembles over it, the name writes itself, and the
+// screen parts like two doors into the site. Same 3.6s/4s contract as before.
+const NAME = "Marcos Macêdo";
 
 export function OpeningSequence() {
   const motion = useMotionPreference();
@@ -79,40 +65,28 @@ export function OpeningSequence() {
 
   return (
     <div className="brand-intro" aria-label="Abertura de Marcos Macêdo">
-      <svg viewBox="0 0 112 56" className="intro-circuit" aria-hidden="true">
-        <g className="intro-route-bed">
-          {routes.map((d) => (
-            <path d={d} key={d} />
-          ))}
-        </g>
-        {routes.map((d, index) => (
-          <g key={d} style={{ "--route": index } as React.CSSProperties}>
-            <path className="intro-route" d={d} pathLength={1} />
-            {index % 3 === 0 && (
-              <path className="intro-signal" d={d} pathLength={1} />
-            )}
-          </g>
-        ))}
-      </svg>
+      <span className="intro-door intro-door-top" aria-hidden="true" />
+      <span className="intro-door intro-door-bottom" aria-hidden="true" />
+      <div className="intro-stage" aria-hidden="true">
+        <span className="intro-aperture">
+          <span className="intro-aperture-light" />
+        </span>
+        <span className="intro-cut" />
+        <span className="intro-flare" />
+      </div>
       <div className="intro-identity">
         <Monogram className="intro-mark" assemble />
-        <p>
-          Marcos Macêdo<span className="accent">.</span>
+        <p aria-hidden="true">
+          {Array.from(NAME).map((char, i) => (
+            <span key={i} style={{ "--c": i } as React.CSSProperties}>
+              {char === " " ? " " : char}
+            </span>
+          ))}
+          <span className="accent" style={{ "--c": NAME.length } as React.CSSProperties}>
+            .
+          </span>
         </p>
-        <div className="intro-progress" aria-hidden="true">
-          <span />
-        </div>
       </div>
-      <ol className="intro-boot" aria-hidden="true">
-        {boot.map(([state, line], index) => (
-          <li key={line} style={{ "--line": index } as React.CSSProperties}>
-            <span className={`boot-${state}`}>
-              {state === "ok" ? "[ ok ]" : "[ >> ]"}
-            </span>{" "}
-            {line}
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
