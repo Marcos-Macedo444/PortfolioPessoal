@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown, Github, Linkedin } from "lucide-react";
 import type { Project } from "@/types";
+import { ProjectGlyph } from "@/components/visuals/ProjectGlyph";
 
 export function ProjectCard({
   project,
@@ -22,7 +23,16 @@ export function ProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Abrir ${project.title}`}
+          data-magnetic-soft
         >
+          <span className="window-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span className="window-url">
+              {(project.demoUrl || project.externalUrl).replace(/^https?:\/\//, "")}
+            </span>
+          </span>
           <Image
             src={project.image}
             alt={project.imageAlt || project.title}
@@ -34,6 +44,17 @@ export function ProjectCard({
             Aplicação real <ArrowUpRight size={16} />
           </span>
         </a>
+      )}
+      {!project.image && (
+        <div className="project-terminal" aria-hidden="true">
+          <span className="window-bar">
+            <i />
+            <i />
+            <i />
+            <span className="window-url">~/projetos/{project.id}</span>
+          </span>
+          <ProjectGlyph id={project.id} />
+        </div>
       )}
       <div className="project-body">
         <div className="project-overline">

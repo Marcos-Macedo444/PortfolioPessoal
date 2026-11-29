@@ -136,6 +136,12 @@ export function Contact() {
             className="contact-form"
             aria-label="Formulário de contato"
           >
+            <span className="window-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span className="window-url">marcos@noc: ~/contato</span>
+            </span>
             <div className="form-row">
               <label>
                 Nome

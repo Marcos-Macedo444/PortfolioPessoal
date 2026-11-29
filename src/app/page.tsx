@@ -12,10 +12,14 @@ import { TechStack } from "@/components/sections/TechStack";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { Preferences } from "@/components/ui/Preferences";
 import { OpeningSequence } from "@/components/ui/OpeningSequence";
+import { SiteMotion } from "@/components/ui/SiteMotion";
+import { Ambient } from "@/components/ui/Ambient";
+import { CursorFx } from "@/components/ui/CursorFx";
 
 export default function Home() {
   return (
     <Preferences>
+      <Ambient />
       <OpeningSequence />
       <ScrollProgress />
       <Navbar />
@@ -31,6 +35,8 @@ export default function Home() {
       <Footer />
       <BackToTop />
       <CommandPalette />
+      <SiteMotion />
+      <CursorFx />
     </Preferences>
   );
 }

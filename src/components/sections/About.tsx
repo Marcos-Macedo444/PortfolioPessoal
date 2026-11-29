@@ -9,6 +9,8 @@ export function About() {
       <div className="container-shell about-grid">
         <div className="portrait-composition">
           <div className="portrait-frame">
+            <span className="portrait-scan" aria-hidden="true" />
+            <span className="portrait-grid" aria-hidden="true" />
             <Image
               src="/images/profile/profile.png"
               alt="Marcos Macêdo sorrindo, de camisa vinho e braços cruzados"
@@ -19,6 +21,13 @@ export function About() {
           </div>
           <span className="photo-index">MM. / POR TRÁS DAS CONEXÕES</span>
           <span className="portrait-corner" aria-hidden="true" />
+          <span className="portrait-bracket tl" aria-hidden="true" />
+          <span className="portrait-bracket tr" aria-hidden="true" />
+          <span className="portrait-bracket bl" aria-hidden="true" />
+          <span className="portrait-bracket br" aria-hidden="true" />
+          <span className="portrait-meta" aria-hidden="true">
+            20°19′S · 40°20′W
+          </span>
         </div>
         <div className="about-copy">
           <p className="eyebrow">02 / Sobre mim</p>

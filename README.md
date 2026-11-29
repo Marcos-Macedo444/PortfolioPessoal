@@ -26,7 +26,8 @@ O portfólio apresenta essa experiência sem divulgar dados de clientes, topolog
 
 - Abertura com Hyperspeed azul/verde, nome, cargo atual, atalhos para projetos e trajetória e aceleração controlada.
 - Encaixe MM de aproximadamente 4s, sem botão de pular, acompanhado de um foguete personalizado com minha marca, chama e rastro em azul/verde. A animação é local, em SVG/CSS, sem porcentagem fictícia de carregamento.
-- Palco Conexões em movimento com cabo azul entrelaçado, assinatura MM, nó tridimensional, pulso verde discreto e saída alinhada à trajetória.
+- Conexões em movimento como constelação WebGL em cinco atos (sinal, MM, topologia de rede, globo com rotas de Vitória/ES e cabo até a trajetória), com cursor-sonda, ping no clique e HUD de terminal.
+- Capas animadas para os projetos, revelações no scroll, rótulos que decodificam e holofote nos cards.
 - Trajetória com a efetivação, o estágio como experiência anterior e minha transição para tecnologia. Na origem como chaveiro residencial, um loop de 4,8s desenha uma chave, encaixa, gira, envia um sinal e recolhe o traço. A animação só avança enquanto está visível e a aba está ativa. Pausa global e movimento reduzido mostram uma composição estática; a retomada preserva o ponto do ciclo.
 - Sobre mim com minha fotografia principal real em destaque e apresentação pessoal; um retrato menor aparece na assinatura da abertura.
 - Projetos com filtros, demonstração real, links e detalhes expansíveis.

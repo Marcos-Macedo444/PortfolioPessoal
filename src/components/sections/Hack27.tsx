@@ -57,7 +57,7 @@ export function Hack27() {
         </div>
         <div className="achievement-grid">
           <figure className="achievement-photo">
-            <div className="achievement-image">
+            <div className="achievement-image" key={selected} data-glitch>
               <Image
                 key={images[selected].src}
                 src={images[selected].src}
@@ -92,6 +92,19 @@ export function Hack27() {
               </div>
             </figcaption>
           </figure>
+          <div className="achievement-thumbs" role="group" aria-label="Fotos do Hack27">
+            {images.map((image, i) => (
+              <button
+                key={image.src}
+                type="button"
+                aria-label={image.caption}
+                aria-pressed={selected === i}
+                onClick={() => setSelected(i)}
+              >
+                <Image src={image.src} alt="" fill sizes="120px" className="object-cover" />
+              </button>
+            ))}
+          </div>
           <div className="achievement-copy">
             <span className="team-wordmark">
               RED

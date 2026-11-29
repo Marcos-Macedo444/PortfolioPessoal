@@ -2,8 +2,15 @@
 
 import { useEffect } from "react";
 import { Monogram } from "./Monogram";
-import { IntroRocket } from "./IntroRocket";
 import { useMotionPreference, usePreferencesReady } from "./Preferences";
+
+const boot = [
+  ["ok", "kernel mm-os 26.09 · vitória/es"],
+  ["ok", "interfaces de rede ativas"],
+  ["ok", "monitoramento noc sincronizado"],
+  ["ok", "rotas estabelecidas · 0% perda"],
+  ["go", "abrindo portfólio"],
+];
 
 const routes = [
   "M-600 46H-100L-88 34H-46L-22 10H6",
@@ -92,8 +99,20 @@ export function OpeningSequence() {
         <p>
           Marcos Macêdo<span className="accent">.</span>
         </p>
-        <IntroRocket />
+        <div className="intro-progress" aria-hidden="true">
+          <span />
+        </div>
       </div>
+      <ol className="intro-boot" aria-hidden="true">
+        {boot.map(([state, line], index) => (
+          <li key={line} style={{ "--line": index } as React.CSSProperties}>
+            <span className={`boot-${state}`}>
+              {state === "ok" ? "[ ok ]" : "[ >> ]"}
+            </span>{" "}
+            {line}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
