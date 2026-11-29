@@ -3663,7 +3663,7 @@ html[data-motion="off"] .portrait-scan {
 /* ---- Footer wordmark: the real rack seen through the letters ---- */
 .footer-wordmark {
   background:
-    url("/images/ai/noc-rack.webp") 50% 50% / cover,
+    url("/images/ai/fiber-key.webp") 85% 50% / 180% auto,
     linear-gradient(90deg, var(--blue), var(--green));
   -webkit-background-clip: text;
   background-clip: text;
@@ -3671,8 +3671,8 @@ html[data-motion="off"] .portrait-scan {
   animation: wordmark-pan 24s ease-in-out infinite alternate;
 }
 @keyframes wordmark-pan {
-  from { background-position: 0% 40%, 0 0; }
-  to { background-position: 100% 60%, 0 0; }
+  from { background-position: 70% 35%, 0 0; }
+  to { background-position: 100% 65%, 0 0; }
 }
 
 /* ---- Typography: fewer template tells ---- */
@@ -3755,5 +3755,47 @@ html.reveal-ready :is(.section-heading, .achievement-heading) {
 html[data-motion="off"] .xray-ring::before,
 html[data-motion="off"] .xray-ring::after,
 html[data-motion="off"] .footer-wordmark {
+  animation: none !important;
+}
+
+/* ---- Generative "real world" under the hero lens: living liquid colour ---- */
+.xray-aurora {
+  position: absolute;
+  inset: -20%;
+  background: #050b1c;
+  filter: saturate(1.4);
+}
+.xray-aurora span {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+.xray-aurora span:nth-child(1) {
+  background:
+    radial-gradient(40% 35% at 30% 40%, #4c8dff, transparent 70%),
+    radial-gradient(30% 40% at 70% 60%, #46d3ff, transparent 70%);
+}
+.xray-aurora span:nth-child(2) {
+  background:
+    conic-gradient(from 90deg at 55% 50%, transparent, #7a5cff 20%, transparent 35%, #65f5a2 55%, transparent 70%, #4c8dff 85%, transparent);
+  filter: blur(40px);
+  opacity: 0.85;
+  animation-duration: 24s;
+  animation-name: aurora-spin;
+}
+.xray-aurora span:nth-child(3) {
+  background:
+    repeating-radial-gradient(circle at 60% 45%, transparent 0 18px, rgba(255, 255, 255, 0.07) 18px 19px);
+  animation-duration: 12s;
+}
+@keyframes aurora {
+  from { transform: translate(-4%, -3%) scale(1); }
+  to { transform: translate(5%, 4%) scale(1.12); }
+}
+@keyframes aurora-spin {
+  to { transform: rotate(360deg) scale(1.1); }
+}
+html[data-motion="off"] .xray-aurora span {
   animation: none !important;
 }

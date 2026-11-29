@@ -140,7 +140,7 @@ export function Contact() {
               <i />
               <i />
               <i />
-              <span className="window-url">marcos@noc: ~/contato</span>
+              <span className="window-url">marcos@macedo: ~/contato</span>
             </span>
             <div className="form-row">
               <label>

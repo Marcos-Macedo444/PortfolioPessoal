@@ -374,10 +374,10 @@ export function mountConstellation(root: HTMLElement, moving: () => boolean) {
       root.dataset.act = act;
     }
     hudClock += dt;
-    if (hudClock > 0.6) {
+    if (hudClock > 0.15) {
       hudClock = 0;
       if (latency)
-        latency.textContent = `${(11 + Math.sin(time * 1.3) * 2.2 + Math.random() * 1.4).toFixed(1)} ms`;
+        latency.textContent = `${Math.round(p * 100)}%`;
       if (route) {
         const d = DESTINATIONS[Math.floor(time / 1.8) % DESTINATIONS.length];
         route.textContent = d.name;
