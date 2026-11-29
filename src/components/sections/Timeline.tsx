@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import { profile } from "@/data/profile";
-import { OriginKey } from "@/components/visuals/OriginKey";
 
 export function Timeline() {
   const current = timeline[0];
@@ -64,18 +63,20 @@ export function Timeline() {
             </div>
           </article>
           <article className="experience origin-experience" data-log="003">
-            <div className="origin-art" aria-hidden="true">
+            <div className="key-art" aria-hidden="true">
               <Image
                 src="/images/ai/fiber-key.webp"
                 alt=""
                 fill
-                sizes="(max-width:700px) 100vw, 60vw"
+                sizes="(max-width:700px) 92vw, 900px"
+                className="key-art-image"
               />
+              <span className="key-art-pulse" />
+              <span className="key-art-glow" />
             </div>
             <span className="experience-node" aria-hidden="true" />
             <div className="experience-date">
               <p>Origem & fundamentos</p>
-              <OriginKey />
             </div>
             <div className="experience-body">
               <h3>Da prática à tecnologia</h3>
