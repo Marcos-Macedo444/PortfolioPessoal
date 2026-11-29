@@ -4119,3 +4119,117 @@ html[data-intro="revealing"] .intro-stage {
     filter: blur(60px);
   }
 }
+
+/* ==========================================================================
+   Origem: a chave real que vira luz (arte Higgsfield, animada em CSS)
+   ========================================================================== */
+.origin-art {
+  display: none;
+}
+.key-art {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 8;
+  margin: -8px -10px 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #02060f;
+  isolation: isolate;
+}
+.key-art-image {
+  object-fit: cover;
+  object-position: 0% 50%;
+  transform: translateX(-6%) scale(1.04);
+  opacity: 0;
+  transition:
+    transform 1.6s var(--ease-out),
+    opacity 1.2s var(--ease-out);
+}
+.origin-experience[data-reached] .key-art-image,
+html:not(.reveal-ready) .key-art-image {
+  transform: none;
+  opacity: 1;
+}
+/* Pulses of light travel along the fibres: the artwork itself is the mask,
+   so only the bright strands light up. */
+.key-art-pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, transparent 0 42%, rgba(120, 255, 205, 1) 48.5%, rgba(160, 215, 255, 1) 51.5%, transparent 58% 100%)
+      0 0 / 260% 100% no-repeat;
+  mix-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+  /* The artwork's own brightness is the mask: dark sky blocks the pulse,
+     glowing fibres let it through. */
+  mask-image: url("/images/ai/fiber-key.webp");
+  mask-mode: luminance;
+  mask-size: cover;
+  mask-position: 0% 50%;
+  mask-repeat: no-repeat;
+  animation: key-pulse-run 3.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+@supports not (mask-mode: luminance) {
+  .key-art-pulse {
+    display: none;
+  }
+}
+@keyframes key-pulse-run {
+  0% { background-position: 115% 0; opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { background-position: -25% 0; opacity: 0; }
+}
+/* The key head breathes like a signal source. */
+.key-art-glow {
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  z-index: 2;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(110, 190, 255, 0.55), transparent 65%);
+  mix-blend-mode: screen;
+  animation: key-breathe 3.2s ease-in-out infinite;
+}
+@keyframes key-breathe {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.9); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+.key-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 30%, transparent);
+  border-radius: inherit;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--surface) 55%, transparent), transparent 35%);
+}
+:root[data-theme="light"] .key-art {
+  background: #0b1424;
+}
+html[data-motion="off"] .key-art-pulse,
+html[data-motion="off"] .key-art-glow {
+  animation: none !important;
+  opacity: 0.6;
+}
+@media (max-width: 700px) {
+  .key-art {
+    aspect-ratio: 16 / 9;
+    margin: 6px -8px 6px;
+  }
+  .key-art-image {
+    object-position: 6% 50%;
+  }
+  .key-art-pulse {
+    mask-position: 6% 50%;
+  }
+  .key-art-glow {
+    left: 16%;
+    width: 30%;
+  }
+}
