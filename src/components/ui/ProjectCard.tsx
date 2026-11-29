@@ -53,7 +53,32 @@ export function ProjectCard({
             <i />
             <span className="window-url">~/projetos/{project.id}</span>
           </span>
-          <ProjectGlyph id={project.id} />
+          <div className="project-cover" data-xray="cover">
+            {project.cover && (
+              <>
+                <Image
+                  src={project.cover}
+                  alt=""
+                  fill
+                  sizes="(max-width:700px) 92vw, 46vw"
+                  className="cover-base"
+                />
+                <div className="cover-reveal">
+                  <Image
+                    src={project.cover}
+                    alt=""
+                    fill
+                    sizes="(max-width:700px) 92vw, 46vw"
+                    className="cover-real"
+                  />
+                </div>
+              </>
+            )}
+            <div className="cover-schematic">
+              <ProjectGlyph id={project.id} />
+            </div>
+            <span className="xray-ring" />
+          </div>
         </div>
       )}
       <div className="project-body">

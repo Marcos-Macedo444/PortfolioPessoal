@@ -85,6 +85,7 @@ export function Hero() {
       id="inicio"
       className="hero"
       ref={ref}
+      data-xray="hero"
       data-boosting={boosting || undefined}
     >
       <HeroScene boosting={boosting} activity={activity} onStatus={onStatus} />

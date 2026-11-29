@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useMotionPreference, usePreferencesReady } from "@/components/ui/Preferences";
 import type { TerrainHandle } from "./terrain/renderer";
 
@@ -96,8 +97,20 @@ export function HeroScene({
       aria-hidden="true"
     >
       <TerrainFallback />
+      <div className="hero-xray">
+        <Image
+          src="/images/ai/noc-rack.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="hero-xray-media"
+        />
+      </div>
       <canvas className="terrain-canvas" ref={canvas} />
       <div className="hero-scene-vignette" />
+      <span className="xray-ring">
+        <span className="xray-ring-label">raio-x</span>
+      </span>
     </div>
   );
 }
