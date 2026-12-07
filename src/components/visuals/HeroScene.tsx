@@ -1,126 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { useMotionPreference, usePreferencesReady } from "@/components/ui/Preferences";
-import type { TerrainHandle } from "./terrain/renderer";
-import { AmbientVideo } from "@/components/ui/AmbientVideo";
 
 type Status = "preparing" | "ready" | "fallback";
 
-// Static perspective grid: first paint, no-JS, reduced motion and WebGL failure.
-function TerrainFallback() {
-  const rows = [0.52, 0.56, 0.61, 0.67, 0.75, 0.85, 1];
-  return (
-    <svg
-      className="terrain-fallback"
-      viewBox="0 0 1200 700"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <g className="terrain-fallback-lines">
-        {rows.map((y) => (
-          <path key={y} d={`M0 ${y * 700} H1200`} />
-        ))}
-        {Array.from({ length: 17 }, (_, i) => (
-          <path key={i} d={`M600 330 L${-600 + i * 150} 700`} />
-        ))}
-      </g>
-      <path
-        className="terrain-fallback-ridge"
-        d="M0 470 C120 430 190 455 280 420 S430 380 520 430 S700 460 760 410 S930 350 1020 400 S1150 440 1200 420"
-      />
-    </svg>
-  );
-}
-
+// Light hero backdrop: the Higgsfield liquid-light art drifting slowly, with a
+// pointer parallax written as two CSS variables. Transform/opacity only — no
+// WebGL, no video, no per-frame work while the pointer is still.
 export function HeroScene({
-  boosting,
-  activity,
   onStatus,
 }: {
-  boosting: boolean;
-  activity: React.RefObject<number>;
   onStatus: (status: Status) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const handle = useRef<TerrainHandle | null>(null);
   const motion = useMotionPreference();
   const ready = usePreferencesReady();
-  const [status, setStatus] = useState<Status>("preparing");
 
   useEffect(() => {
     if (!ready) return;
-    if (!motion || matchMedia("(max-width: 700px)").matches) {
-      setStatus("fallback");
-      return;
-    }
-    let cancelled = false;
-    const live = { current: true };
-    import("./terrain/renderer")
-      .then(({ mountTerrain }) => {
-        if (cancelled || !host.current || !canvas.current) return;
-        handle.current = mountTerrain(host.current, canvas.current, () => live.current);
-        setStatus(handle.current ? "ready" : "fallback");
-      })
-      .catch(() => !cancelled && setStatus("fallback"));
-    const timeout = window.setTimeout(
-      () => setStatus((s) => (s === "preparing" ? "fallback" : s)),
-      8000,
-    );
-    return () => {
-      cancelled = true;
-      live.current = false;
-      window.clearTimeout(timeout);
-      handle.current?.dispose();
-      handle.current = null;
-    };
-  }, [motion, ready]);
+    onStatus(motion ? "ready" : "fallback");
+  }, [ready, motion, onStatus]);
 
-  useEffect(() => onStatus(status), [status, onStatus]);
-  useEffect(() => handle.current?.setBoost(boosting), [boosting]);
   useEffect(() => {
-    let frame = 0;
-    const sync = () => {
-      handle.current?.setActivity(activity.current ?? 1);
-      frame = requestAnimationFrame(sync);
+    const el = host.current;
+    if (!el || !motion || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let frame = 0,
+      x = 0,
+      y = 0;
+    const apply = () => {
+      frame = 0;
+      el.style.setProperty("--px", x.toFixed(3));
+      el.style.setProperty("--py", y.toFixed(3));
     };
-    frame = requestAnimationFrame(sync);
-    return () => cancelAnimationFrame(frame);
-  }, [activity]);
+    const move = (event: PointerEvent) => {
+      x = event.clientX / innerWidth - 0.5;
+      y = event.clientY / innerHeight - 0.5;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+    };
+  }, [motion]);
 
   return (
-    <div
-      className="hero-scene"
-      data-scene-status={status}
-      ref={host}
-      aria-hidden="true"
-    >
-      <TerrainFallback />
-      <div className="hero-xray">
-        <Image
-          src="/images/ai/liquid-light.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="hero-xray-media"
-        />
-        <AmbientVideo
-          className="hero-xray-video"
-          poster="/videos/hero-wide-poster.webp"
-          sources={[
-            { src: "/videos/hero-wide.mp4", type: "video/mp4" },
-          ]}
-          compactSources={[]}
-        />
+    <div className="hero-scene" data-scene-status="ready" ref={host} aria-hidden="true">
+      <div className="hero-light">
+        <span className="hero-light-layer" />
       </div>
-      <canvas className="terrain-canvas" ref={canvas} />
       <div className="hero-scene-vignette" />
-      <div className="hero-mobile-light" />
-      <span className="xray-ring">
-        <span className="xray-ring-label">segure para expandir</span>
-      </span>
     </div>
   );
 }

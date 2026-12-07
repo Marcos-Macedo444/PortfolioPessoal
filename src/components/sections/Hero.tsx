@@ -32,7 +32,6 @@ export function Hero() {
     "preparing" | "ready" | "fallback"
   >("preparing");
   const ref = useRef<HTMLElement>(null);
-  const activity = useRef(1);
   const boostTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const motion = useMotionPreference();
   const { scrollYProgress } = useScroll({
@@ -57,7 +56,6 @@ export function Hero() {
   useEffect(
     () =>
       scrollYProgress.on("change", (value) => {
-        activity.current = Math.max(0.12, 1 - value * 0.95);
         ref.current?.style.setProperty("--hero-exit", value.toFixed(3));
       }),
     [scrollYProgress],
@@ -85,10 +83,9 @@ export function Hero() {
       id="inicio"
       className="hero"
       ref={ref}
-      data-xray="hero"
       data-boosting={boosting || undefined}
     >
-      <HeroScene boosting={boosting} activity={activity} onStatus={onStatus} />
+      <HeroScene onStatus={onStatus} />
       <div className="container-shell hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">

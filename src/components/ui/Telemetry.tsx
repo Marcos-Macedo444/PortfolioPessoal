@@ -53,7 +53,7 @@ export function Telemetry() {
           ),
         ),
       ]);
-    }, 420);
+    }, 1000);
     return () => window.clearInterval(tick);
   }, [motion]);
 

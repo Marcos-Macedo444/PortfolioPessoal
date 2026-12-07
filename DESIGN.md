@@ -7,7 +7,7 @@ Marcos Macêdo: redes, infraestrutura, NOC, segurança defensiva e automação.
 MM // OS: o portfólio como um centro de operações. Vidro escuro, grade de fundo, grão de filme e varredura sutil (camada fixa `Ambient`, só CSS), tipografia display grande com gradiente, rótulos e dados em monoespaçada. Textos do conteúdo são preservados integralmente; só estrutura, layout e movimento mudaram.
 
 - Abertura: sequência de boot (linhas de terminal + barra de progresso) enquanto o MM oficial se monta; revelação aos 5,6s e conclusão aos 6s, uma vez por sessão, dispensada por âncora, histórico, pausa e movimento reduzido.
-- Hero: terreno de sinal em WebGL (Three.js, um draw call de pontos com ruído simplex), relevo que flui em direção à câmera, picos e pacotes em verde, ondulação sob o cursor. "Acelerar" aumenta velocidade e FOV. Nome com entrada letra a letra e glitch RGB no hover. Painel de telemetria com relógio real de Vitória (UTC-3) e traço de sinal ilustrativo, oculto para leitores de tela.
+- Hero: arte de luz líquida (Higgsfield) ao fundo com parallax do cursor e uma varredura de luz, só transform/opacity; o nome "Macêdo" é a janela dessa luz (background-clip). "Acelerar" aproxima e intensifica a luz. Sem WebGL nem vídeo no topo. Painel com relógio real de Vitória.
 - Conexões em movimento: constelação de partículas em cinco atos (descrita abaixo), terminando no trilho da Trajetória.
 - Trajetória: cards de vidro com identificador de log; o trilho se acende com a rolagem e cada nó brilha ao ser alcançado.
 - Sobre: retrato em moldura holográfica (cantoneiras, grade, feixe de varredura, revelação por recorte).
@@ -36,3 +36,7 @@ Cargo: Técnico de Networking I — NOC, Vision Cybersecurity, tempo integral, s
 Metas: LCP ≤2,5s, CLS ≤0,1, INP de campo p75 ≤200ms e transferência inicial ≤1MB. O orçamento anterior de 250KB de JS total continua como referência; com a cena, o relatório separa shell, módulo 3D e soma real, sem excluir o que carrega na entrada. Alvo adicional do módulo: ≤300KB gzip, ≤40 draw calls e ≤60 mil triângulos. Medições locais não representam dados de campo ou aparelhos físicos.
 
 Evidências da rodada atual em .tmp/refinement, fora do Git; relatório em docs/refinement-validation.md. docs/connections-validation.md registra a primeira sequência com projetos, substituída pelo nó nesta rodada. docs/hyperspeed-validation.md registra a abertura anterior; docs/redesign-validation.md registra o redesign histórico.
+
+## Desempenho
+
+Seções abaixo da dobra usam `content-visibility: auto` (não renderizam nem animam fora da tela). Sem `backdrop-filter` em elementos grandes, brilhos de fundo por gradiente (sem blur animado), pulsos em `transform`, cursor sem loop ocioso. Constelação com 11 mil partículas e DPR máximo 1,25.
