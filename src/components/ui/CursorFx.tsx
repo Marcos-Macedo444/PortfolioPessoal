@@ -27,17 +27,19 @@ export function CursorFx() {
       frame = 0,
       shown = false;
     let magnet: HTMLElement | null = null;
+    // Runs only while the ring is catching up; idle cursor = no frames.
     const loop = () => {
-      rx += (x - rx) * 0.18;
-      ry += (y - ry) * 0.18;
+      rx += (x - rx) * 0.22;
+      ry += (y - ry) * 0.22;
       dot.current!.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       ring.current!.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      frame = requestAnimationFrame(loop);
+      frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       x = event.clientX;
       y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(loop);
       if (!shown) {
         shown = true;
         html.dataset.cursor = "on";
@@ -66,7 +68,6 @@ export function CursorFx() {
     window.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
     document.addEventListener("pointerleave", leave);
-    frame = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);

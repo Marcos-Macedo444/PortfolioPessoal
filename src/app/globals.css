@@ -4254,3 +4254,151 @@ html[data-motion="off"] .project-entry {
 .intro-aperture-light {
   animation-duration: 6s;
 }
+
+/* ==========================================================================
+   Performance pass + light hero (replaces WebGL terrain, video and x-ray lens)
+   ========================================================================== */
+.hero-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-light-layer {
+  position: absolute;
+  inset: -12%;
+  background: url("/images/ai/liquid-light.webp") 70% 50% / cover no-repeat;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(75% 70% at 70% 50%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(75% 70% at 70% 50%, #000 25%, transparent 80%);
+  transform: translate3d(calc(var(--px, 0) * -28px), calc(var(--py, 0) * -20px), 0) scale(1.06);
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.6s var(--ease),
+    filter 0.6s var(--ease);
+  will-change: transform;
+}
+.hero-light::after {
+  /* one slow light sweep, compositor-only */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--cyan) 10%, transparent) 50%, transparent 65%);
+  transform: translateX(-60%);
+  animation: hero-sweep 9s var(--ease) infinite;
+}
+@keyframes hero-sweep {
+  0% { transform: translateX(-60%); }
+  55%, 100% { transform: translateX(60%); }
+}
+.hero[data-boosting] .hero-light-layer {
+  transform: translate3d(calc(var(--px, 0) * -28px), calc(var(--py, 0) * -20px), 0) scale(1.22);
+  opacity: 0.85;
+  filter: saturate(1.5) brightness(1.15);
+}
+.hero-scene-vignette {
+  background:
+    linear-gradient(180deg, var(--bg) 0%, transparent 26%, transparent 72%, var(--bg) 100%),
+    linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 55%, transparent) 45%, transparent 70%);
+}
+:root[data-theme="light"] .hero-light-layer {
+  opacity: 0.35;
+}
+/* The name is the window onto the light (desktop too). */
+.hero-line-accent,
+.hero-line-accent .char {
+  background:
+    url("/images/ai/liquid-light.webp") 0% 50% / 420% auto no-repeat,
+    linear-gradient(100deg, #7fb0ff, var(--cyan) 55%, var(--green));
+  background-blend-mode: screen;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero[data-boosting] .hero-line-accent,
+.hero[data-boosting] .hero-line-accent .char {
+  background-position: 100% 50%, 0 0;
+  transition: background-position 1.2s var(--ease-out);
+}
+.hero-line-accent .char {
+  transition: background-position 1.2s var(--ease-out);
+}
+.boost-control:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Cheap glass: no backdrop blur on large or many elements. */
+.experience,
+.telemetry,
+.contact-form,
+.preview-caption {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.experience,
+.telemetry {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+.contact-form {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+/* Ambient: gradients instead of animated 90px blurs; still grain. */
+.ambient-glow {
+  filter: none;
+  animation: none;
+  opacity: 0.22;
+}
+.ambient-glow-a {
+  background: radial-gradient(circle, var(--blue), transparent 65%);
+}
+.ambient-glow-b {
+  background: radial-gradient(circle, var(--green), transparent 65%);
+  opacity: 0.08;
+}
+.ambient-grain {
+  animation: none;
+  inset: 0;
+}
+/* Footer lettering: static texture (animating background-position repaints text every frame). */
+.footer-wordmark {
+  animation: none;
+  background-position: 50% 50%, 0 0;
+}
+html[data-motion="off"] .hero-light::after {
+  animation: none;
+}
+
+/* Off-screen sections are neither rendered nor animated. */
+#sobre,
+#projetos,
+#hack27,
+#tecnologias,
+.philosophy,
+#contato,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+/* Status pulse on the compositor (box-shadow animation repainted every frame). */
+.status-dot {
+  position: relative;
+  animation: none;
+  box-shadow: none;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.5;
+  animation: ping-ring 2.2s var(--ease) infinite;
+}
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+html[data-motion="off"] .status-dot::after {
+  animation: none;
+  opacity: 0;
+}

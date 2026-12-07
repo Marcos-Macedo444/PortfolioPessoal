@@ -154,7 +154,7 @@ export function mountConstellation(root: HTMLElement, moving: () => boolean) {
   const compact = matchMedia("(max-width: 700px)").matches;
   const modest =
     compact || (navigator.hardwareConcurrency || 8) <= 4 ? 0.55 : 1;
-  const count = Math.round((compact ? 9000 : 17000) * modest);
+  const count = Math.round((compact ? 9000 : 11000) * modest);
 
   let renderer: THREE.WebGLRenderer;
   try {
@@ -282,7 +282,7 @@ export function mountConstellation(root: HTMLElement, moving: () => boolean) {
     height = Math.max(1, bounds.height);
     extent = root.getBoundingClientRect().height;
     inset = parseFloat(getComputedStyle(stage).top) || 0;
-    const dpr = Math.min(devicePixelRatio || 1, compact ? 1.25 : 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     const aspect = width / height;
