@@ -24,7 +24,7 @@
 <link rel="manifest" href="./site.webmanifest">
 <style>html{background:#1a0408;color:#f7cdb9}</style>
 <!-- Sem JavaScript, com ?texto ou se o WebGL falhar, a página é um documento comum. A classe "palco" liga a versão 3D. -->
-<script>if(!/[?&]texto\b/.test(location.search))document.documentElement.classList.add('palco',...(/[?&](u|semintro)\b/.test(location.search)||location.hash.length>1||matchMedia('(prefers-reduced-motion: reduce)').matches?[]:['abrindo']));addEventListener('error',e=>{if(e.target.tagName==='SCRIPT')document.documentElement.classList.remove('palco')},true)</script>
+<script>if(!/[?&]texto\b/.test(location.search))document.documentElement.classList.add('palco',...(/[?&](u|semintro)\b/.test(location.search)||location.hash.length>1||matchMedia('(prefers-reduced-motion: reduce)').matches?[]:['abrindo']));addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'&&e.target.src.startsWith(location.origin))document.documentElement.classList.remove('palco')},true)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marcos Macêdo","url":"https://marcosmacedo.dev/","image":"https://marcosmacedo.dev/og.jpg","jobTitle":"Técnico de redes","address":{"@type":"PostalAddress","addressLocality":"Vitória","addressRegion":"ES","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/marcos-mac%C3%AAdo","https://github.com/Marcos-Macedo444"]}</script>
 </head>
 <body>
