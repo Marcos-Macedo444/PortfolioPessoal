@@ -1,44 +1,22 @@
 {
-  "name": "marcos-macedo-portfolio",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Portfolio profissional de Marcos Macedo, focado em seguranca defensiva, infraestrutura e automacao.",
+  "name": "portfolio-marcos-macedo",
+  "version": "2.0.0",
+  "description": "Portfólio 3D de Marcos Macêdo, técnico de redes",
   "scripts": {
-    "dev": "node scripts/next-runner.cjs dev",
-    "build": "node scripts/next-runner.cjs build --webpack",
-    "start": "node scripts/next-runner.cjs start",
-    "lint": "eslint .",
-    "test": "node --test scripts/intro.test.cjs scripts/connections.test.cjs",
-    "typecheck": "node scripts/typecheck-runner.cjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "engines": {
-    "node": ">=20.11.0 <25"
-  },
+  "type": "module",
   "dependencies": {
-    "clsx": "^2.1.1",
-    "framer-motion": "^11.18.2",
-    "lenis": "^1.3.29",
-    "lucide-react": "^0.468.0",
-    "next": "^16.4.5",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-icons": "^5.4.0",
-    "tailwind-merge": "^2.6.0",
-    "three": "0.180.0"
-  },
-  "overrides": {
-    "postcss": "^8.5.32"
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "three": "^0.180.0"
   },
   "devDependencies": {
-    "@types/node": "^20.17.10",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@types/three": "0.180.0",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^16.4.5",
-    "postcss": "^8.5.32",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2"
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
   }
 }
