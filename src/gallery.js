@@ -29,7 +29,7 @@ export async function createGallery(ctx) {
   const luz = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: luzVert, fragmentShader: luzFrag, uniforms: brilhoU, transparent: true, depthWrite: false, depthTest: false, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
   luz.frustumCulled = false; luz.renderOrder = 3; palco.add(luz);
   // Desenhada à parte com bordas suavizadas e depois colada sobre as partículas
-  const alvo = new THREE.WebGLRenderTarget(4, 4, { samples: 4, depthBuffer: true, generateMipmaps: false, colorSpace: THREE.NoColorSpace });
+  const alvo = new THREE.WebGLRenderTarget(4, 4, { samples: quality.modest ? 2 : 4, depthBuffer: true, generateMipmaps: false, colorSpace: THREE.NoColorSpace });
   const T = { uMapa: { value: alvo.texture }, uCentro: { value: new V2(0.5, 0.5) }, uAber: { value: 0 }, uAlfa: { value: 1 }, uRaio: { value: 0 } };
   const root = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     uniforms: T, defines: { TAPS: quality.mobile ? 6 : 12 }, vertexShader: telaVert, fragmentShader: telaFrag, transparent: true, depthTest: false, depthWrite: false,
@@ -37,20 +37,21 @@ export async function createGallery(ctx) {
   }));
   root.frustumCulled = false; root.renderOrder = 14; root.visible = false; scene.add(root);
 
-  // Baixa já, com prioridade baixa. No Safari antigo o ImageBitmap ignora o flipY: lá vai a própria imagem.
+  // No Safari antigo o ImageBitmap ignora o flipY: lá vai a própria imagem.
   const old = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) && +(navigator.userAgent.match(/Version\/(\d+)/)?.[1] || 0) < 17;
   const bitmaps = 'createImageBitmap' in window && !old;
-  for (const p of panels) { p.img = new Image(); p.img.fetchPriority = 'low'; p.img.decoding = 'async'; p.img.src = `${import.meta.env.BASE_URL}img/${p.name}.webp`; }
+  const baixar = (p) => { p.img = new Image(); p.img.fetchPriority = 'low'; p.img.decoding = 'async'; p.img.src = `${import.meta.env.BASE_URL}img/${p.name}.webp`; }; // só depois da abertura: antes, disputaria a rede com ela
   // Texturas entram sem segurar a abertura do site: decodifica fora do quadro e envia uma por vez à GPU
   (async () => {
+    await ctx.started; panels.forEach(baixar);
     for (const p of panels) {
       try {
-        const img = p.img; await img.decode(); await ctx.started;
+        const img = p.img; await img.decode();
         const bmp = bitmaps && await createImageBitmap(img, { imageOrientation: 'flipY', colorSpaceConversion: 'none' });
         const t = new THREE.Texture(bmp || img); if (bmp) t.flipY = false;
         t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true;
         t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-        t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
+        t.anisotropy = Math.min(quality.mobile ? 2 : 8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
         renderer.initTexture(t);
         p.map = t; p.loaded = true; ctx.wake?.();
         await new Promise((ok) => setTimeout(ok, 60)); // respiro entre um envio e outro
@@ -63,7 +64,7 @@ export async function createGallery(ctx) {
     H = ctx.tela; // o retrato calcula a parede primeiro
     if (view.aspect < 1.2) { openW = Math.min(view.w * 0.92, view.h * 0.4 * 16 / 9); openX = 0; openY = view.h * 0.25; }
     else { openW = Math.min(view.w * 0.56, view.h * 0.86 * 16 / 9); openX = -view.w * 0.19; openY = 0; }
-    alvo.setSize(renderer.domElement.width, renderer.domElement.height);
+    const f = quality.modest ? 0.8 : 1; alvo.setSize(Math.round(renderer.domElement.width * f), Math.round(renderer.domElement.height * f));
   }
 
   let hover = -1, state = null;

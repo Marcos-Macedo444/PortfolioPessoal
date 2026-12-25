@@ -2,7 +2,7 @@
 export function rastro(){
   const layer=document.createElement('canvas')
   layer.setAttribute('aria-hidden','true')
-  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none;mix-blend-mode:screen'
+  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none;display:none'
   document.body.append(layer)
   const ctx=layer.getContext('2d'), sparks=[]
   if(!ctx)return
@@ -15,6 +15,7 @@ export function rastro(){
   gradient.addColorStop(1,'#ba101000')
   ink.fillStyle=gradient
   ink.fillRect(0,0,128,128)
+  const toque=matchMedia('(pointer: coarse)').matches
   const resize=()=>{layer.width=innerWidth;layer.height=innerHeight;ctx.globalCompositeOperation='lighter'}
   resize();addEventListener('resize',resize)
   let busy=false,last=0
@@ -29,18 +30,23 @@ export function rastro(){
     }
     busy=!!sparks.length
     if(busy)requestAnimationFrame(paint)
+    else layer.style.display='none' // parada, a camada não custa nada à placa
   }
   function emit(x,y,burst=false){
     const t=performance.now()
     if(document.documentElement.classList.contains('abrindo')||(!burst&&t-last<15))return
     last=t
     sparks.push({x,y,t,angle:0,speed:0,life:burst?540:320,size:burst?228:100,alpha:burst?.54:.15})
-    for(let i=0;i<(burst?35:4);i++)sparks.push({x,y,t,angle:Math.random()*6.28,speed:(burst?150:54)*Math.random(),life:340+Math.random()*410,size:4+Math.random()*11,alpha:.8})
+    for(let i=0;i<(burst?(toque?14:35):4);i++)sparks.push({x,y,t,angle:Math.random()*6.28,speed:(burst?150:54)*Math.random(),life:340+Math.random()*410,size:4+Math.random()*11,alpha:.8})
     if(sparks.length>210)sparks.splice(0,sparks.length-210)
-    if(!busy){busy=true;requestAnimationFrame(paint)}
+    if(!busy){busy=true;layer.style.display='block';requestAnimationFrame(paint)}
   }
-  addEventListener('pointermove',e=>emit(e.clientX,e.clientY),{passive:true})
-  addEventListener('pointerdown',e=>emit(e.clientX,e.clientY,true),{passive:true})
+  // com o dedo, arrastar é rolar a página: nada pode disputar a placa com a rolagem
+  if(toque)addEventListener('click',e=>{if(e.detail)emit(e.clientX,e.clientY,true)},{passive:true})
+  else{
+    addEventListener('pointermove',e=>emit(e.clientX,e.clientY),{passive:true})
+    addEventListener('pointerdown',e=>emit(e.clientX,e.clientY,true),{passive:true})
+  }
   addEventListener('focusin',e=>{
     if(!e.target.matches(':focus-visible'))return
     const box=e.target.getBoundingClientRect()

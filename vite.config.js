@@ -11,7 +11,7 @@ const preloadHero = {
       const tag = (attrs) => ({ tag: 'link', attrs: { rel: 'preload', ...attrs }, injectTo: 'head' });
       return [
         ...(font ? [tag({ as: 'font', type: 'font/woff2', href: `./${font}`, crossorigin: '' })] : []),
-        ...['person.webp', 'depth.png', 'bg.webp'].map((f) => tag({ as: 'image', href: `./scene/${f}` })),
+        ...['person.webp', 'depth.png', 'bg.webp'].map((f) => tag({ as: 'image', href: `./scene/${f}`, fetchpriority: 'low' })),
       ];
     },
   },
