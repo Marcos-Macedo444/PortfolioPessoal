@@ -24,18 +24,16 @@ function makeCloud(input, onPart) {
 export async function createPortrait(ctx) {
   const { THREE, scene, camera, renderer, quality, view } = ctx;
   const base = `${import.meta.env.BASE_URL}scene/`;
-  const [personImg, bgImg, depthImg, text] = await Promise.all([
-    loadImage(`${base}person.webp`), loadImage(`${base}bg.webp`), loadImage(`${base}depth.png`),
-    buildText(THREE, quality.mobile, renderer.capabilities.getMaxAnisotropy()),
-  ]);
+  const fotos = Promise.all(['person.webp', 'bg.webp', 'depth.png'].map((n) => loadImage(base + n))); fotos.catch(() => {});
+  const text = await buildText(THREE, quality.mobile, renderer.capabilities.getMaxAnisotropy());
 
   const texture = (img, mip, premult) => {
     const t = new THREE.Texture(img);
     t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = !!premult; t.generateMipmaps = mip;
     t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
-    t.needsUpdate = true; return t;
+    if (img) t.needsUpdate = true; return t;
   };
-  const personTex = texture(personImg, true, true), bgTex = texture(bgImg, true), depthTex = texture(depthImg, false);
+  const personTex = texture(null, true, true), bgTex = texture(null, true), depthTex = texture(null, false);
   bgTex.wrapS = bgTex.wrapT = THREE.MirroredRepeatWrapping; // a parede corre junto com a câmera
 
   // uniforms compartilhados por referência entre os materiais
@@ -74,8 +72,6 @@ export async function createPortrait(ctx) {
   }
   const N = { uText: { value: text.tex }, uAlpha: { value: 0 }, uShade: { value: 1 }, uSplit: { value: 0 } };
   const name = add(new THREE.Mesh(nameGeo, material(sh.nameVert, sh.nameFrag, N)), 1);
-
-  ctx.nome = { onde: U.uWord.value, rig: U.uRig.value, palavras: text.words.map((w) => ({ largura: w.width, letras: w.letras })) }; // a abertura pousa as letras aqui
 
   // ---------- pessoa: malha em (u, v), com o ombro prolongado até u = 1.4
   const personGeo = new THREE.PlaneGeometry(1.4, 1, quality.mobile ? 154 : 238, quality.mobile ? 110 : 170);
@@ -138,13 +134,6 @@ export async function createPortrait(ctx) {
   };
   // tarefas curtas com respiro entre elas: a página responde ao toque enquanto carrega
   const pause = () => new Promise((ok) => setTimeout(ok));
-  const input = { n, text: text.data }; text.data = null;
-  input.person = pixels(personImg, ...GRID); await pause();
-  input.depth = pixels(depthImg, ...GRID); await pause();
-  input.masks = shapeMasks(); await pause();
-  const heroCloud = new Promise((ok) => makeCloud(input,
-    (part) => { if (part.position) { setPart(part); ok(); } else { queue.push(part); ctx.wake?.(); } },
-  ));
   const Q = {
     uNo: { value: Array.from({ length: 11 }, () => new V4()) }, uNoC: { value: Array.from({ length: 11 }, () => new V4()) }, uZoom: { value: new V4(0, 0, 1, 0) }, uOla: { value: 0 }, uHot: { value: -9 }, uEyeS: { value: 0.01 }, uRaio: { value: 0.2 }, uRotulo: { value: 0.1 }, uTomba: { value: new V2() },
     uShape: { value: [new M4(), new M4(), new M4(), new M4(), new M4()] }, uA: { value: 5 }, uB: { value: 0 },
@@ -293,7 +282,7 @@ export async function createPortrait(ctx) {
       if (visita.i === 1) s.giro = 1 - visita.e; if (visita.i === 7) s.galleryPos *= 1 - visita.e; if (visita.i === 6) s.frente *= 1 - visita.e;
       if (visita.i === 5) s.roxa = smooth(0.72, 1, visita.t); if (visita.i === 8) s.palestra = smooth(0.72, 1, visita.t);
     }
-    const agora = visita ? visita.u : s.u;
+    const agora = visita ? visita.u : s.u; ctx.ocupado = !!visita;
     const still = ctx.reduced ? 0 : 1, t = s.t * still, touch = quality.mobile ? 1 : 0.35;
     const swayY = Math.sin(t * 0.42) * 0.075 * touch, swayX = Math.sin(t * 0.31 + 1.1) * 0.03 * touch;
     const ry = s.pointer.x * 0.105 * still + swayY, rx = -s.pointer.y * 0.055 * still + swayX;
@@ -331,8 +320,7 @@ export async function createPortrait(ctx) {
     fala.visible = falaV > 0.002 || warm > 0;
 
     // nome
-    let ink = smooth(0.3, 0.46, inn) * s.heroText;
-    if (ctx.letras) ink = 0; // as letras sólidas da abertura ainda estão no palco
+    const ink = smooth(0.3, 0.46, inn) * s.heroText;
     N.uAlpha.value = ink; name.visible = ink > 0.004 || warm > 0;
     if (warm) warm--;
     N.uSplit.value = L.stacked ? 0 : (1 - s.heroText) * view.w * 0.1;
@@ -352,12 +340,12 @@ export async function createPortrait(ctx) {
     const flowing = ka === 7 || ka === 8 || kb === 7 || ka === 13;
     if (hero && s.photo >= 1) {
       if (inn < 0.32) { const g = clamp01(inn / 0.3); Q.uA.value = 6; Q.uB.value = 5; Q.uP.value = smooth(0, 1, g) * 0.35 + g * 0.65; Q.uAmp.value = 0.55; }
-      else { Q.uA.value = ctx.daLuz ? 6 : 5; Q.uB.value = 0; Q.uP.value = clamp01((inn - 0.35) / 0.47); Q.uAmp.value = 1; }
+      else { Q.uA.value = 5; Q.uB.value = 0; Q.uP.value = clamp01((inn - 0.35) / 0.47); Q.uAmp.value = 1; }
     } else {
       Q.uA.value = f >= 1 ? kb : ka; Q.uB.value = kb; Q.uP.value = f >= 1 ? 0 : f; Q.uAmp.value = L.stacked ? 0.65 : 0.95;
     }
     Q.uAmp.value *= still ? 1 : 0.25;
-    if (queue.length && !ctx.segura) { const part = queue.shift(); setPart(part); ctx.novo = true; if (part.aS5) roxaOk = 1; else if (!part.aS6 && !part.position) shapes++; }
+    if (queue.length) { const part = queue.shift(); setPart(part); ctx.novo = true; if (part.aS5) roxaOk = 1; else if (!part.aS6 && !part.position) shapes++; }
     if (roxaOk && roxaIn < 1) roxaIn = Math.min(1, roxaIn + s.dt * 2.5);
     if (shapes === 5 && shapesIn < 1) shapesIn = s.morph > 0 ? Math.min(1, shapesIn + s.dt * 2.5) : 1;
     Q.uAlpha.value = (s.photo < 1 ? inn : 1) * (s.morph > 0 ? shapesIn : 1) * (s.morph > 0 && (ka === 10 || (kb === 10 && f > 0)) ? roxaIn : 1); // rolou antes de as formas chegarem: entram em fusão
@@ -397,7 +385,16 @@ export async function createPortrait(ctx) {
     olhos.visible = O.uOlhar.value.x > 0.002 || warm > 0;
   }
 
-  resize(); ctx.nomeOk?.();
+  resize();
+  const [personImg, bgImg, depthImg] = await fotos;
+  personTex.image = personImg; bgTex.image = bgImg; depthTex.image = depthImg; personTex.needsUpdate = bgTex.needsUpdate = depthTex.needsUpdate = true;
+  const input = { n, text: text.data }; text.data = null;
+  input.person = pixels(personImg, ...GRID); await pause();
+  input.depth = pixels(depthImg, ...GRID); await pause();
+  input.masks = shapeMasks(); await pause();
+  const heroCloud = new Promise((ok) => makeCloud(input,
+    (part) => { if (part.position) { setPart(part); ok(); } else { queue.push(part); ctx.wake?.(); } },
+  ));
   ctx.started.then(() => heroCloud).then(loadRoxa).catch((err) => console.warn('segunda foto não carregou', err));
   const compiled = renderer.compileAsync(scene, camera);
   for (const t of [bgTex, personTex, depthTex, text.tex]) { await pause(); renderer.initTexture(t); }
